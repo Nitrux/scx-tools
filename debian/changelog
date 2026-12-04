@@ -1,3 +1,15 @@
+scx-tools (1.2.0-101nitrux3) unstable; urgency=medium
+
+  * Shorten the README to package and build essentials.
+
+ -- Nitrux Latinoamericana S.C. <hello@nxos.org>  Fri, 04 Dec 2026 00:25:57 -0600
+
+scx-tools (1.2.0-101nitrux2) unstable; urgency=medium
+
+  * Document the package contents, build steps, and Packagecloud workflow.
+
+ -- Nitrux Latinoamericana S.C. <hello@nxos.org>  Fri, 04 Dec 2026 00:17:37 -0600
+
 scx-tools (1.2.0-101nitrux1) unstable; urgency=medium
 
   * Package scx_loader and scxctl for the Nitrux kernel.
