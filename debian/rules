@@ -1,0 +1,40 @@
+#!/usr/bin/make -f
+
+export CARGO_TARGET_DIR := $(CURDIR)/target
+export RUSTUP_TOOLCHAIN := stable
+DEB_HOST_ARCH ?= $(shell dpkg-architecture -qDEB_HOST_ARCH)
+DEB_BUILD_ARCH ?= $(shell dpkg-architecture -qDEB_BUILD_ARCH)
+ifeq ($(DEB_BUILD_ARCH):$(DEB_HOST_ARCH),amd64:amd64)
+export RUSTFLAGS := $(RUSTFLAGS) -C target-cpu=x86-64-v3 -C opt-level=3
+export DEB_CFLAGS_MAINT_APPEND := -march=x86-64-v3
+export DEB_CXXFLAGS_MAINT_APPEND := -march=x86-64-v3
+endif
+
+%:
+	dh $@
+
+override_dh_auto_configure:
+	test -n "$(KERNEL_VERSION)"
+	test -d /lib/modules/$(KERNEL_VERSION)/build
+
+override_dh_auto_build:
+	cargo fetch --locked
+	cargo build --release --frozen --package scx_loader --package scxctl
+
+override_dh_auto_test:
+
+# Build and install explicitly; these are Cargo workspaces.
+override_dh_auto_install:
+	install -Dm755 target/release/scx_loader debian/scx-tools/usr/bin/scx_loader
+	install -Dm755 target/release/scxctl debian/scx-tools/usr/bin/scxctl
+	install -Dm644 configs/org.scx.Loader.conf debian/scx-tools/usr/share/dbus-1/system.d/org.scx.Loader.conf
+	install -Dm644 configs/org.scx.Loader.xml debian/scx-tools/usr/share/dbus-1/interfaces/org.scx.Loader.xml
+	install -Dm644 configs/org.scx.Loader.policy debian/scx-tools/usr/share/polkit-1/actions/org.scx.Loader.policy
+	install -Dm644 configs/scx_loader.toml debian/scx-tools/usr/share/scx_loader/config.toml
+	install -Dm644 debian/org.scx.Loader.service debian/scx-tools/usr/share/dbus-1/system-services/org.scx.Loader.service
+
+override_dh_auto_clean:
+
+# Record the target kernel rather than the Actions runner's running kernel.
+override_dh_gencontrol:
+	dh_gencontrol -- -Vnitrux:Kernel-Depends=linux-image-$(KERNEL_VERSION)

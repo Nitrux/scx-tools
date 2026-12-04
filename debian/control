@@ -1,0 +1,16 @@
+Source: scx-tools
+Section: misc
+Priority: optional
+Maintainer: Nitrux Latinoamericana S.C. <hello@nxos.org>
+Build-Depends: debhelper-compat (= 13), pkg-config
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+Homepage: https://github.com/sched-ext/scx-loader
+
+Package: scx-tools
+Architecture: linux-any
+Depends: ${shlibs:Depends}, ${misc:Depends}, ${nitrux:Kernel-Depends}, polkitd, dbus
+Description: sched_ext loader and command-line client
+ sched_ext enables implementing Linux kernel thread schedulers in BPF.
+ This package contains scx_loader, scxctl, and D-Bus activation files.
+ Built for the selected Nitrux kernel.
