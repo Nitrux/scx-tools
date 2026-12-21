@@ -1,3 +1,9 @@
+scx-tools (1.2.0-101nitrux12) unstable; urgency=medium
+
+  * Build against Nitrux kernel 7.3.10.
+
+ -- Nitrux Latinoamericana S.C. <hello@nxos.org>  Sun, 20 Dec 2026 14:00:08 -0600
+
 scx-tools (1.2.0-101nitrux11) unstable; urgency=medium
 
   * Build against Nitrux kernel 7.3.8.
